@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Rastreamento Correios</title>
+</head>
+<body>
+
+<h2>Rastreamento</h2>
+
+<form method="POST">
+    <input type="text" name="codigo" placeholder="Código de rastreio" value="{{ codigo }}">
+    <button type="submit">Buscar</button>
+</form>
+
+<p style="color:red;">{{ erro }}</p>
+
+<ul>
+{% for evento in eventos %}
+    <li>
+        {{ evento['data'] }} - {{ evento['descricao'] }} - {{ evento['local'] }}
+    </li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
